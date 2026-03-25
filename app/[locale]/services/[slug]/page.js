@@ -55,6 +55,16 @@ export default function ServiceDetailPage({ params }) {
         </ul>
       </Section>
 
+      {detail.riskSignals?.length ? (
+        <Section title={locale === 'de' ? 'Frühe Warnsignale' : 'Early warning signals'}>
+          <ul className="feature-list">
+            {detail.riskSignals.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </Section>
+      ) : null}
+
       <Section title={locale === 'de' ? 'Ablauf' : 'Process'}>
         <div className="timeline compact">
           {detail.process.map((item, index) => (
@@ -73,6 +83,19 @@ export default function ServiceDetailPage({ params }) {
         <p>{detail.closingText}</p>
         <CtaRow primary={{ href: contactHref, label: localeContent.contact.primaryLabel }} secondary={{ href: contactHref, label: localeContent.contact.secondaryLabel }} />
       </section>
+
+      {detail.faq?.length ? (
+        <Section title={locale === 'de' ? 'Häufige Fragen zu dieser Leistung' : 'Frequently asked questions for this service'}>
+          <div className="faq-list">
+            {detail.faq.map((entry) => (
+              <article key={entry.question} className="faq-item">
+                <h3>{entry.question}</h3>
+                <p>{entry.answer}</p>
+              </article>
+            ))}
+          </div>
+        </Section>
+      ) : null}
     </>
   );
 }
